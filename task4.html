@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    .todo-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    input, button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    input {
+      width: 60%;
+    }
+
+    input[type="datetime-local"] {
+      width: 35%;
+    }
+
+    button {
+      background-color: #00C896;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #00a67a;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background-color: rgba(255, 255, 255, 0.2);
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .btn {
+      background: #ff5252;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      padding: 5px 8px;
+      margin-left: 5px;
+    }
+
+    .btn.edit {
+      background: #4CAF50;
+    }
+
+    .btn.complete {
+      background: #2196F3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📝 To-Do Web App</h1>
+  <div class="todo-container">
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <input type="datetime-local" id="taskTime">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById('taskInput');
+      const taskTime = document.getElementById('taskTime');
+      const taskList = document.getElementById('taskList');
+
+      const taskText = taskInput.value.trim();
+      const taskDateTime = taskTime.value;
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${taskText} <small>${taskDateTime ? "(" + taskDateTime + ")" : ""}</small></span>
+        <div>
+          <button class="btn complete" onclick="toggleComplete(this)">✔</button>
+          <button class="btn edit" onclick="editTask(this)">✎</button>
+          <button class="btn" onclick="deleteTask(this)">✖</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+      taskTime.value = "";
+    }
+
+    function toggleComplete(btn) {
+      const li = btn.parentElement.parentElement;
+      li.classList.toggle("completed");
+    }
+
+    function editTask(btn) {
+      const li = btn.parentElement.parentElement;
+      const span = li.querySelector('span');
+      const newTask = prompt("Edit your task:", span.textContent);
+      if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask;
+      }
+    }
+
+    function deleteTask(btn) {
+      const li = btn.parentElement.parentElement;
+      li.remove();
+    }
+  </script>
+
+</body>
+</html>
